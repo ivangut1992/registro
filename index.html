@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/icon-192.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Digital Travel Canvas</title>
+
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="apple-touch-icon" href="/icon-192.svg" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              canvas: {
+                light: '#f7f7f7',
+                dark: '#1a1a1a',
+              },
+              block: {
+                light: '#ffffff',
+                dark: '#2d2d2d',
+              },
+              'text-primary': {
+                light: '#1f2937',
+                dark: '#f3f4f6',
+              },
+              'text-secondary': {
+                light: '#6b7280',
+                dark: '#d1d5db',
+              },
+              'border-color': {
+                light: '#e5e7eb',
+                dark: '#374151',
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      [contenteditable][data-placeholder]:empty:before {
+        content: attr(data-placeholder);
+        color: #9ca3af; /* gray-400 */
+        pointer-events: none;
+        display: block; /* For a new line */
+      }
+      .dark [contenteditable][data-placeholder]:empty:before {
+        color: #6b7280; /* gray-500 */
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.1.1/",
+    "react": "https://esm.sh/react@^19.1.1",
+    "react-dom/": "https://esm.sh/react-dom@^19.1.1/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-canvas-light dark:bg-canvas-dark">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
